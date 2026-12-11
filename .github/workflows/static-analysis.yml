@@ -58,8 +58,15 @@ jobs:
       - name: 6. bandit
         run: bash ci/run_check.sh "6. bandit" bandit -r src
 
+      - name: Start test server (Java)
+        run: bash ci/start_server.sh
+        env:
+          SERVER_PORT: "17000"
+
       - name: 7. pytest
         run: bash ci/run_check.sh "7. pytest" pytest -v
+        env:
+          SERVER_URL: http://127.0.0.1:17000
 
       # ---- Дополнительно: анализ tests/ (ложные срабатывания разобраны в REPORT.md) ----
       - name: "Extra: vulture tests"
@@ -77,7 +84,7 @@ jobs:
 
       - name: Upload report artifact
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: static-analysis-report
           path: reports/

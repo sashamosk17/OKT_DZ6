@@ -6,3 +6,4 @@ venv/
 reports/
 .idea/
 dz6_submission.zip
+server/accounts.*
