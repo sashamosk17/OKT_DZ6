@@ -19,15 +19,6 @@ nohup bash -c "tail -f /dev/null | java -jar HomeTask04Java.jar $port" \
 for _ in $(seq 1 60); do
   if curl -s -o /dev/null "http://127.0.0.1:$port/"; then
     echo "Сервер запущен на порту $port"
-    # Сервер выдаёт номера сессий по порядку, начиная с 0. Системный тест
-    # проверяет "assert account.active_session", для которого 0 - ложь.
-    # На свежей базе первая регистрация получила бы сессию 0, поэтому
-    # занимаем её служебной регистрацией (тесты при этом не меняются).
-    echo "Служебная регистрация (занимает сессию 0):"
-    curl -s -X POST -H "Content-Type: application/json" \
-      -d '{"login":"ci_warmup_account","password":"ci_warmup"}' \
-      "http://127.0.0.1:$port/register"
-    echo
     exit 0
   fi
   sleep 0.5

@@ -7,3 +7,8 @@ reports/
 .idea/
 dz6_submission.zip
 server/accounts.*
+
+# Скачанные артефакты CI (отчёт и лог сервера) - не коммитим
+/static-analysis-report.md
+/summary.md
+/server.log
