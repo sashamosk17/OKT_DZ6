@@ -15,7 +15,7 @@ start=$(date +%s)
 code=$?
 duration=$(( $(date +%s) - start ))
 
-if [ "$code" -eq 0 ]; then status="✅ OK"; else status="❌ FAILED"; fi
+if [ "$code" -eq 0 ]; then status="OK"; else status="FAILED"; fi
 {
   echo "## $title — $status"
   echo

@@ -2,15 +2,15 @@
 
 | Шаг | Команда | Код возврата | Статус |
 |---|---|---|---|
-| 1. black | `black --check --diff src tests vulture_whitelist.py vulture_whitelist_tests.py` | 0 | ✅ OK |
-| 2. flake8 | `flake8 --extend-ignore=CCR001 src` | 0 | ✅ OK |
-| 3. flake8-cognitive-complexity | `flake8 --select=CCR001 --max-cognitive-complexity=7 src` | 0 | ✅ OK |
-| 4. pyrefly | `pyrefly check --config pyrefly.toml` | 0 | ✅ OK |
-| 5. vulture | `vulture src vulture_whitelist.py` | 0 | ✅ OK |
-| 6. bandit | `bandit -r src` | 0 | ✅ OK |
-| 7. pytest | `pytest -v -p no:cacheprovider` | 0 | ✅ OK |
-| Доп. vulture tests | `vulture tests vulture_whitelist_tests.py` | 0 | ✅ OK |
-| Доп. bandit tests | `bandit -c bandit_tests.yaml -r tests` | 0 | ✅ OK |
+| 1. black | `black --check --diff src tests vulture_whitelist.py vulture_whitelist_tests.py` | 0 | OK |
+| 2. flake8 | `flake8 --extend-ignore=CCR001 src` | 0 | OK |
+| 3. flake8-cognitive-complexity | `flake8 --select=CCR001 --max-cognitive-complexity=7 src` | 0 | OK |
+| 4. pyrefly | `pyrefly check --config pyrefly.toml` | 0 | OK |
+| 5. vulture | `vulture src vulture_whitelist.py` | 0 | OK |
+| 6. bandit | `bandit -r src` | 0 | OK |
+| 7. pytest | `pytest -v -p no:cacheprovider` | 0 | OK |
+| Доп. vulture tests | `vulture tests vulture_whitelist_tests.py` | 0 | OK |
+| Доп. bandit tests | `bandit -c bandit_tests.yaml -r tests` | 0 | OK |
 
 # Отчёт статического анализа (фактическая часть)
 
@@ -32,7 +32,7 @@ bandit 1.9.4
 pytest 8.1.1
 ```
 
-## 1. black — ✅ OK
+## 1. black — OK
 
 - Команда: `black --check --diff src tests vulture_whitelist.py vulture_whitelist_tests.py`
 - Код возврата: **0**, время: 0 с
@@ -42,7 +42,7 @@ All done! ✨ 🍰 ✨
 18 files would be left unchanged.
 ```
 
-## 2. flake8 — ✅ OK
+## 2. flake8 — OK
 
 - Команда: `flake8 --extend-ignore=CCR001 src`
 - Код возврата: **0**, время: 0 с
@@ -50,7 +50,7 @@ All done! ✨ 🍰 ✨
 ```text
 ```
 
-## 3. flake8-cognitive-complexity — ✅ OK
+## 3. flake8-cognitive-complexity — OK
 
 - Команда: `flake8 --select=CCR001 --max-cognitive-complexity=7 src`
 - Код возврата: **0**, время: 1 с
@@ -58,7 +58,7 @@ All done! ✨ 🍰 ✨
 ```text
 ```
 
-## 4. pyrefly — ✅ OK
+## 4. pyrefly — OK
 
 - Команда: `pyrefly check --config pyrefly.toml`
 - Код возврата: **0**, время: 0 с
@@ -68,7 +68,7 @@ All done! ✨ 🍰 ✨
  INFO 0 errors
 ```
 
-## 5. vulture — ✅ OK
+## 5. vulture — OK
 
 - Команда: `vulture src vulture_whitelist.py`
 - Код возврата: **0**, время: 0 с
@@ -76,7 +76,7 @@ All done! ✨ 🍰 ✨
 ```text
 ```
 
-## 6. bandit — ✅ OK
+## 6. bandit — OK
 
 - Команда: `bandit -r src`
 - Код возврата: **0**, время: 0 с
@@ -111,7 +111,7 @@ Run metrics:
 Files skipped (0):
 ```
 
-## 7. pytest — ✅ OK
+## 7. pytest — OK
 
 - Команда: `pytest -v -p no:cacheprovider`
 - Код возврата: **0**, время: 6 с
@@ -200,7 +200,7 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py::TestServerlessClient
 ============================== 71 passed in 6.10s ==============================
 ```
 
-## Доп. vulture tests — ✅ OK
+## Доп. vulture tests — OK
 
 - Команда: `vulture tests vulture_whitelist_tests.py`
 - Код возврата: **0**, время: 0 с
@@ -208,7 +208,7 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py::TestServerlessClient
 ```text
 ```
 
-## Доп. bandit tests — ✅ OK
+## Доп. bandit tests — OK
 
 - Команда: `bandit -c bandit_tests.yaml -r tests`
 - Код возврата: **0**, время: 0 с
