@@ -1,0 +1,5 @@
+[flake8]
+# black форматирует код с длиной строки 88 (а не 79 по умолчанию во flake8).
+# Без этой настройки black и flake8 противоречат друг другу (E501).
+max-line-length = 88
+exclude = .git,__pycache__,.venv,venv

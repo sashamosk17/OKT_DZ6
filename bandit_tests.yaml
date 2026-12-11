@@ -1,0 +1,10 @@
+# Конфигурация bandit только для tests/ (src/ проверяется без исключений).
+# Обоснование каждого пропуска — в REPORT.md, раздел "Анализ tests/".
+skips:
+  - B101  # assert — штатный механизм проверок pytest
+  - B105  # "пароли" — фиктивные тестовые данные ("somePassword")
+  - B110  # try/except/pass — best-effort остановка тестового сервера в teardown
+  - B311  # random.randint — генерация уникальных логинов, не криптография
+  - B404  # import subprocess — запуск локального тестового Java-сервера
+  - B603  # Popen со списком аргументов без shell, аргументы фиксированы
+  - B607  # "java" из PATH — так ставит JDK actions/setup-java в CI
