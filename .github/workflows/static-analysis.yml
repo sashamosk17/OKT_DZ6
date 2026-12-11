@@ -15,10 +15,10 @@ jobs:
       PYTHONPATH: src
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -26,7 +26,7 @@ jobs:
       # Java 17 нужна для системных тестов: server/HomeTask04Java.jar
       # скомпилирован под Java 17 (class file version 61).
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -37,47 +37,47 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Report header
-        run: ci/report_header.sh
+        run: bash ci/report_header.sh
 
       # ---- Цепочка проверок: строго по порядку, любая ошибка останавливает job ----
       - name: 1. black
-        run: ci/run_check.sh "1. black" black --check --diff src tests vulture_whitelist.py vulture_whitelist_tests.py
+        run: bash ci/run_check.sh "1. black" black --check --diff src tests vulture_whitelist.py vulture_whitelist_tests.py
 
       - name: 2. flake8
-        run: ci/run_check.sh "2. flake8" flake8 --extend-ignore=CCR001 src
+        run: bash ci/run_check.sh "2. flake8" flake8 --extend-ignore=CCR001 src
 
       - name: 3. flake8-cognitive-complexity
-        run: ci/run_check.sh "3. flake8-cognitive-complexity" flake8 --select=CCR001 --max-cognitive-complexity=7 src
+        run: bash ci/run_check.sh "3. flake8-cognitive-complexity" flake8 --select=CCR001 --max-cognitive-complexity=7 src
 
       - name: 4. pyrefly
-        run: ci/run_check.sh "4. pyrefly" pyrefly check --config pyrefly.toml
+        run: bash ci/run_check.sh "4. pyrefly" pyrefly check --config pyrefly.toml
 
       - name: 5. vulture
-        run: ci/run_check.sh "5. vulture" vulture src vulture_whitelist.py
+        run: bash ci/run_check.sh "5. vulture" vulture src vulture_whitelist.py
 
       - name: 6. bandit
-        run: ci/run_check.sh "6. bandit" bandit -r src
+        run: bash ci/run_check.sh "6. bandit" bandit -r src
 
       - name: 7. pytest
-        run: ci/run_check.sh "7. pytest" pytest -v
+        run: bash ci/run_check.sh "7. pytest" pytest -v
 
       # ---- Дополнительно: анализ tests/ (ложные срабатывания разобраны в REPORT.md) ----
       - name: "Extra: vulture tests"
-        run: ci/run_check.sh "Доп. vulture tests" vulture tests vulture_whitelist_tests.py
+        run: bash ci/run_check.sh "Доп. vulture tests" vulture tests vulture_whitelist_tests.py
 
       - name: "Extra: bandit tests"
-        run: ci/run_check.sh "Доп. bandit tests" bandit -c bandit_tests.yaml -r tests
+        run: bash ci/run_check.sh "Доп. bandit tests" bandit -c bandit_tests.yaml -r tests
 
       # ---- Публикация отчёта ----
       # Выполняется и при падении проверки, чтобы был виден вывод упавшего шага;
       # статус job при этом остаётся красным (это не "заглушка").
       - name: Finalize and publish report
         if: always()
-        run: ci/report_footer.sh
+        run: bash ci/report_footer.sh
 
       - name: Upload report artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: static-analysis-report
           path: reports/

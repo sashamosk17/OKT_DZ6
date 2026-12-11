@@ -1,0 +1,3 @@
+# Скрипты CI должны иметь LF-переводы строк, иначе bash на Linux падает
+*.sh text eol=lf
+*.yml text eol=lf
